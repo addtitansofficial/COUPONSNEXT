@@ -158,19 +158,11 @@ export default function GlobalSearch({
     requestRef.current?.abort();
 
     if (trimmedQuery.length < 2) {
-      setResults(EMPTY_RESULTS);
-      setIsLoading(false);
-      setActiveIndex(-1);
       return;
     }
 
     const controller = new AbortController();
     requestRef.current = controller;
-
-    // Show loading immediately, including during debounce.
-    setIsLoading(true);
-    setResults(EMPTY_RESULTS);
-    setActiveIndex(-1);
 
     const timeout = setTimeout(async () => {
       try {
@@ -204,7 +196,9 @@ export default function GlobalSearch({
           return;
         }
 
-        setResults(EMPTY_RESULTS);
+        if (!controller.signal.aborted) {
+          setResults(EMPTY_RESULTS);
+        }
       } finally {
         if (!controller.signal.aborted) {
           setIsLoading(false);
@@ -434,8 +428,13 @@ export default function GlobalSearch({
           type="text"
           value={query}
           onChange={(event) => {
-            setQuery(event.target.value);
+            const value = event.target.value;
+
+            setQuery(value);
             setIsOpen(true);
+            setResults(EMPTY_RESULTS);
+            setIsLoading(value.trim().length >= 2);
+            setActiveIndex(-1);
           }}
           onFocus={() => setIsOpen(true)}
           onKeyDown={handleKeyDown}
@@ -461,6 +460,8 @@ export default function GlobalSearch({
             onClick={() => {
               setQuery("");
               setResults(EMPTY_RESULTS);
+              setIsLoading(false);
+              setActiveIndex(-1);
               setIsOpen(true);
               inputRef.current?.focus();
             }}
@@ -599,7 +600,7 @@ export default function GlobalSearch({
                   className="flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-semibold text-[var(--brand-purple)] transition-colors hover:bg-[var(--brand-purple)]/8"
                 >
                   <span>
-                    View all {totalResults} results for "{query.trim()}"
+                    View all {totalResults} results for &quot;{query.trim()}&quot;
                   </span>
 
                   <ArrowRight size={15} />
