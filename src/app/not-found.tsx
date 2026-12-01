@@ -89,7 +89,6 @@
 
 
 
-
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
 import GoBackButton from "@/components/public/GoBackButton";
@@ -101,7 +100,6 @@ export default function NotFound() {
   return (
     <>
       <PublicHeader />
-
       <main className="relative flex items-center justify-center overflow-hidden bg-[var(--background)] px-5 py-6">
         {/* Background decorations */}
         <div className="pointer-events-none absolute -left-32 -top-32 h-80 w-80 rounded-full bg-[var(--brand-purple)]/10 blur-3xl" />
@@ -148,7 +146,6 @@ export default function NotFound() {
           </div>
         </div>
       </main>
-
       <PublicFooter />
     </>
   );
