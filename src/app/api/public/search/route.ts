@@ -4,8 +4,10 @@ import Store from "@/models/Store";
 import Coupon from "@/models/Coupon";
 import Blog from "@/models/Blog";
 import Category from "@/models/Category";
+
 // Register referenced models for populate().
 import "@/models/User";
+export const dynamic = "force-dynamic";
 const RESULT_LIMIT = 5;
 const MAX_QUERY_LENGTH = 100;
 function escapeRegex(value: string) {

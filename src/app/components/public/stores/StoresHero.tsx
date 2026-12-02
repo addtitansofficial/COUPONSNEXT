@@ -5,13 +5,14 @@ import {
   Shirt, Plane, UtensilsCrossed, Laptop, Sparkles, Home, Gamepad2, Dumbbell,
   type LucideIcon,
 } from "lucide-react";
-import { Dancing_Script } from "next/font/google";
+// import { Dancing_Script } from "next/font/google";
+import { dancingScript } from "@/fonts";
 
 // module scope, same file as your hero section
-const script = Dancing_Script({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
+// const script = Dancing_Script({
+//   subsets: ["latin"],
+//   weight: ["500", "600", "700"],
+// });
 
 function Cursive({ text }: { text: string }) {
   return (
@@ -293,7 +294,7 @@ export default function StoresHero() {
         <h1
           className={`max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-[var(--brand-navy)] sm:text-4xl lg:text-5xl`}
         >
-          <span className={`sx-rise block text-2xl md:text-3xl ${script.className}`} style={{ animationDelay: "0.15s" }}>
+          <span className={`sx-rise block text-2xl md:text-3xl ${dancingScript.className}`} style={{ animationDelay: "0.15s" }}>
             <Cursive text="Find Your Favorite Stores." />
           </span>
           <span className="sx-rise mt-2 block" style={{ animationDelay: "0.3s" }}>

@@ -7,6 +7,8 @@ import CategoriesClient from "@/components/public/categories/CategoriesClient";
 import PublicHeader from "@/components/public/layout/PublicHeader";
 import PublicFooter from "@/components/public/layout/PublicFooter";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Explore Shopping Categories | CouponsNext",
   description:

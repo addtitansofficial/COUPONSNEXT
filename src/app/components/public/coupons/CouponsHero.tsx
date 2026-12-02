@@ -13,12 +13,13 @@ import {
   CircleDollarSign,
   type LucideIcon,
 } from "lucide-react";
-import { Dancing_Script } from "next/font/google";
+// import { Dancing_Script } from "next/font/google";
+import { dancingScript } from "@/fonts";
 
-const script = Dancing_Script({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
+// const script = Dancing_Script({
+//   subsets: ["latin"],
+//   weight: ["500", "600", "700"],
+// });
 
 function Cursive({ text }: { text: string }) {
   return (
@@ -573,7 +574,7 @@ export default function CouponsHero() {
       <div className="relative mx-auto flex max-w-7xl flex-col items-center px-4 pb-0 pt-10 text-center sm:px-6 sm:pt-10 lg:px-8 lg:pt-24">
         <h1 className="max-w-4xl text-3xl font-semibold leading-tight tracking-tight text-black sm:text-4xl lg:text-5xl">
           <span
-            className={`cn-rise block text-xl md:text-3xl ${script.className}`}
+            className={`cn-rise block text-xl md:text-3xl ${dancingScript.className}`}
             style={{ animationDelay: "0.2s" }}
           >
             <Cursive text="Find More Ways to Save." />
