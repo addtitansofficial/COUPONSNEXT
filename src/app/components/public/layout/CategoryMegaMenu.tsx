@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Category from "@/models/Category";
 import CategoryMegaMenuClient, {
@@ -5,6 +6,7 @@ import CategoryMegaMenuClient, {
 } from "./CategoryMegaMenuClient";
 
 export default async function CategoryMegaMenu() {
+  await connection();
   await connectDB();
 
   const documents = await Category.find({
