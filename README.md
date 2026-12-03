@@ -68,3 +68,11 @@ git diff --check               ------------------> whitespace check
 git switch -c feature/docker-foundation
 
 git branch --show-current
+
+git add -A
+
+git status
+
+git commit -m "feat: add Docker production foundation"
+
+git push -u origin feature/docker-foundation
