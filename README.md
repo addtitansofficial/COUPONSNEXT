@@ -45,3 +45,34 @@ PS C:\NEXTJS\couponsnext> -------------->        tree src\app /F
 
 ## As we have db export import feature , so we have to download 
 MongoDumb on Digital Ocean as well - A mongo Database tool (And need to configure as well )
+
+
+
+
+
+
+
+
+
+## general git Push
+cd C:\NEXTJS\couponsnext
+git status
+
+
+git diff --stat
+
+git diff -- package.json next.config.ts
+
+git diff --check               ------------------> whitespace check
+
+git switch -c feature/docker-foundation
+
+git branch --show-current
+
+git add -A
+
+git status
+
+git commit -m "feat: add Docker production foundation"
+
+git push -u origin feature/docker-foundation

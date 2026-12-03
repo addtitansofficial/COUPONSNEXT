@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+export const dynamic = "force-dynamic";
 import type { Metadata } from "next";
 
 import { connectDB } from "@/lib/mongodb";

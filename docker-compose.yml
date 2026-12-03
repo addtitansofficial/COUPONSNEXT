@@ -1,0 +1,19 @@
+﻿services:
+  couponsnext:
+    container_name: couponsnext
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+
+    env_file:
+      - .env.docker
+
+    ports:
+      - "3000:3000"
+
+    volumes:
+      - ../uploads/couponsnext:/app-data/uploads
+      - ../backups/couponsnext:/app-data/backups
+
+    init: true

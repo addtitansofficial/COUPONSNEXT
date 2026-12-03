@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Category from "@/models/Category";
 import MobileNavigationClient, {
@@ -5,6 +6,7 @@ import MobileNavigationClient, {
 } from "./MobileNavigationClient";
 
 export default async function MobileNavigation() {
+  await connection();
   await connectDB();
 
   const documents = await Category.find({ isActive: true })
