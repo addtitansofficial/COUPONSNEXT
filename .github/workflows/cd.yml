@@ -1,0 +1,77 @@
+name: CouponsNext CD
+
+on:
+  workflow_run:
+    workflows:
+      - "CouponsNext CI"
+    types:
+      - completed
+    branches:
+      - main
+
+permissions:
+  contents: read
+  packages: read
+
+# Prevent two production deployments from running simultaneously.
+concurrency:
+  group: couponsnext-production
+  cancel-in-progress: false
+
+jobs:
+  deploy-production:
+    name: Deploy to DigitalOcean
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    # Deploy only after a successful CI run caused by a push to main.
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push'
+
+    steps:
+      - name: Configure SSH
+        env:
+          DO_SSH_PRIVATE_KEY: ${{ secrets.DO_SSH_PRIVATE_KEY }}
+          DO_KNOWN_HOSTS: ${{ secrets.DO_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$DO_SSH_PRIVATE_KEY" > ~/.ssh/couponsnext_actions
+          printf '%s\n' "$DO_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+          chmod 600 ~/.ssh/couponsnext_actions
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Deploy exact CI image to DigitalOcean
+        env:
+          DO_HOST: ${{ secrets.DO_HOST }}
+          DO_USER: ${{ secrets.DO_USER }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USERNAME: ${{ github.actor }}
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+
+          IMAGE_TAG="sha-${SOURCE_SHA:0:7}"
+
+          echo "Deploying CouponsNext image: ${IMAGE_TAG}"
+          echo "Source commit: ${SOURCE_SHA}"
+
+          printf '%s\n%s\n%s\n' \
+            "$IMAGE_TAG" \
+            "$GHCR_USERNAME" \
+            "$GHCR_TOKEN" |
+          ssh \
+            -i ~/.ssh/couponsnext_actions \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o BatchMode=yes \
+            -o ConnectTimeout=20 \
+            "$DO_USER@$DO_HOST" \
+            'sudo -n /usr/local/sbin/deploy-couponsnext'
+
+          echo "CouponsNext production deployment completed successfully."
