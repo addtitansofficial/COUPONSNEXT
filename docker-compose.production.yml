@@ -1,0 +1,16 @@
+services:
+  couponsnext:
+    image: ghcr.io/addtitansofficial/couponsnext:${IMAGE_TAG:?IMAGE_TAG must be set}
+    container_name: couponsnext
+    restart: unless-stopped
+    init: true
+
+    env_file:
+      - .env.production
+
+    ports:
+      - "127.0.0.1:3000:3000"
+
+    volumes:
+      - /opt/app-data/uploads/couponsnext:/app-data/uploads
+      - /opt/app-data/backups/couponsnext:/app-data/backups
