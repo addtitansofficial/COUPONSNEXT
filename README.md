@@ -1,3 +1,4 @@
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
@@ -35,19 +36,15 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
-
-
 ## Tree folder structure
-PS C:\NEXTJS\couponsnext> -------------->        tree src\app /F
 
+```powershell
+tree src\app /F
+```
 
+## MongoDB Database Tools
 
-
-## As we have db export import feature , so we have to download 
-MongoDumb on Digital Ocean as well - A mongo Database tool (And need to configure as well )
-
-
-
+As we have DB export/import feature, we need to install MongoDB Database Tools on DigitalOcean as well and configure them.
 
 ## Pre-push Checks
 
@@ -58,21 +55,18 @@ npm run typecheck
 npm run lint
 ```
 
-
-
-
-
-
 ## general git Push
-cd C:\NEXTJS\couponsnext
-git status
 
+```powershell
+cd C:\NEXTJS\couponsnext
+
+git status
 
 git diff --stat
 
 git diff -- package.json next.config.ts
 
-git diff --check               ------------------> whitespace check
+git diff --check
 
 git switch -c feature/docker-foundation
 
@@ -85,3 +79,4 @@ git status
 git commit -m "feat: add Docker production foundation"
 
 git push -u origin feature/docker-foundation
+```
