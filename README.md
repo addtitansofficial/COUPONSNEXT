@@ -49,6 +49,15 @@ MongoDumb on Digital Ocean as well - A mongo Database tool (And need to configur
 
 
 
+## Pre-push Checks
+
+Before pushing code changes, run the following checks:
+
+```bash
+npm run typecheck
+npm run lint
+```
+
 
 
 
